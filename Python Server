@@ -1,0 +1,65 @@
+import socket
+import asyncio
+import websockets
+import csv
+import os
+import json
+from datetime import datetime
+
+CSV_FILE = 'data.csv'
+
+# Ensure CSV file exists
+if not os.path.exists(CSV_FILE):
+    with open(CSV_FILE, 'w', newline='') as csvfile:
+        fieldnames = ['timestamp', 'heart_rate', 'sleep_status', 'ax', 'ay', 'az']
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        writer.writeheader()
+
+async def handle(websocket):
+    client_ip = websocket.remote_address[0]
+    print(f"Client connected: {client_ip}")
+    try:
+        async for message in websocket:
+            try:
+                data = json.loads(message)
+            except json.JSONDecodeError:
+                print("Invalid JSON:", message)
+                continue
+
+            heart_rate = data.get("HeartRate1")
+            sleep_status = data.get("Sleep_status")
+            accel = data.get("Acceleration1", {})
+            ax = accel.get("ax")
+            ay = accel.get("ay")
+            az = accel.get("az")
+
+            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+            row = {
+                'timestamp': timestamp,
+                'heart_rate': heart_rate,
+                'sleep_status': sleep_status,
+                'ax': ax,
+                'ay': ay,
+                'az': az
+            }
+
+            # Write row to CSV
+            with open(CSV_FILE, 'a', newline='') as csvfile:
+                writer = csv.DictWriter(csvfile, fieldnames=row.keys())
+                writer.writerow(row)
+
+            print("Saved data:", row)
+
+    except websockets.ConnectionClosed:
+        print(f"Client disconnected: {client_ip}")
+
+async def main():
+    host_ip = socket.gethostbyname(socket.gethostname())
+    print("Server running at IP:", host_ip)
+    async with websockets.serve(handle, "0.0.0.0", 8765):
+        await asyncio.Future()  # run forever
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
