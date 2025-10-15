@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="http://yourdomain/BasicUIlatest" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="mP3dgpobme.BasicUIlatest" package="mP3dgpobme" required_version="7.0" launch_mode="single"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <icon src="icon.png"/>
+    <name>BasicUIlatest</name>
+    
+    <!-- Privileges -->
+    <tizen:privilege name="http://tizen.org/privilege/healthinfo"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/filesystem.read"/>
+    <tizen:privilege name="http://tizen.org/privilege/filesystem.write"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/alarm"/>
+    <tizen:privilege name="http://tizen.org/privilege/power"/>
+    
+    <!-- Background category for continuous execution -->
+    <tizen:background-category value="sensor"/>
+    <tizen:background-category value="iot-communication"/>
+    
+    <!-- Allow app to run in background -->
+    <tizen:setting background-support="enable" encryption="enable" hwkey-event="enable"/>
+    
+    <tizen:profile name="wearable"/>
+</widget>

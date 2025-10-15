@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width,user-scalable=no">
+    <title>Health Monitor</title>
+    <link rel="stylesheet" href="lib/tau/wearable/theme/default/tau.min.css">
+    <link rel="stylesheet" media="all and (-tizen-geometric-shape: circle)" href="lib/tau/wearable/theme/default/tau.circle.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .ui-page {
+            background: transparent;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .ui-header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ui-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #4fc3f7;
+        }
+
+        /* Content Area */
+        .ui-content {
+            padding: 20px 15px;
+        }
+
+        /* Connection Section */
+        .connection-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #4fc3f7;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #b0bec5;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Button Styles */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #connectBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #connectBtn:active {
+            transform: scale(0.95);
+        }
+
+        #defaultIpBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        #defaultIpBtn:active {
+            transform: scale(0.95);
+        }
+
+        #SelectBtn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        #SelectBtn:active {
+            transform: scale(0.95);
+        }
+
+        #EmptyBtn {
+            width: 100%;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+            margin-top: 15px;
+        }
+
+        #EmptyBtn:active {
+            transform: scale(0.98);
+        }
+
+        /* Health Metrics Section */
+        .metrics-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .metric-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .metric-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #b0bec5;
+            font-weight: 500;
+        }
+
+        .metric-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .icon-heart {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .icon-sleep {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .icon-accel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Status Indicator */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            box-shadow: 0 0 10px #4caf50;
+            animation: pulse 2s ease-in-out infinite;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Connection Status */
+        .connection-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-connected {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .status-disconnected {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        /* Responsive adjustments for circular displays */
+        @media all and (-tizen-geometric-shape: circle) {
+            .ui-content {
+                padding: 25px 20px;
+            }
+            
+            .connection-section,
+            .metrics-section {
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ui-page ui-page-active" id="main">
+        <header class="ui-header">
+            <h2 class="ui-title">Health Monitor</h2>
+        </header>
+        
+        <div class="ui-content">
+            <!-- Connection Section -->
+            <div class="connection-section">
+                <div class="section-title">Connection</div>
+                
+                <div class="input-group">
+                    <label for="ipAddress">IP Address</label>
+                    <input type="text" id="ipAddress" placeholder="192.168.1.5" inputmode="numeric">
+                </div>
+
+                <div class="btn-group">
+                    <button id="connectBtn">Connect</button>
+                    <button id="defaultIpBtn">Default</button>
+                </div>
+
+                <div class="input-group" style="margin-top: 12px;">
+                    <label for="ipSelect">Saved IPs</label>
+                    <select id="ipSelect">
+                        <option value="">Select IP...</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button id="SelectBtn">Select</button>
+                </div>
+
+                <div class="connection-status status-disconnected" id="connectionStatus">
+                    Disconnected
+                </div>
+            </div>
+
+            <!-- Health Metrics Section -->
+            <div class="metrics-section">
+                <div class="section-title">Health Metrics <span class="status-dot"></span></div>
+
+                <div class="metric-card">
+                    <div class="metric-label">
+                        <div class="metric-icon icon-heart">❤️</div>
+                        <span>Heart Rate</span>
+                    </div>
+                    <div class="metric-value"><span id='heart'>--</span> bpm</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">
+                        <div class="metric-icon icon-sleep">😴</div>
+                        <span>Sleep Status</span>
+                    </div>
+                    <div class="metric-value" id='sleep'>Awake</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">
+                        <div class="metric-icon icon-accel">📊</div>
+                        <span>Acceleration X</span>
+                    </div>
+                    <div class="metric-value"><span id='axh'>0.00</span> m/s²</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">
+                        <div class="metric-icon icon-accel">📊</div>
+                        <span>Acceleration Y</span>
+                    </div>
+                    <div class="metric-value"><span id='ayh'>0.00</span> m/s²</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">
+                        <div class="metric-icon icon-accel">📊</div>
+                        <span>Acceleration Z</span>
+                    </div>
+                    <div class="metric-value"><span id='azh'>0.00</span> m/s²</div>
+                </div>
+            </div>
+
+            <button id="EmptyBtn">Clear IP List</button>
+        </div>
+    </div>
+
+    <script src="lib/tau/wearable/js/tau.min.js"></script>
+    <script src="js/circle-helper.js"></script>
+    <script src="js/lowBatteryCheck.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
