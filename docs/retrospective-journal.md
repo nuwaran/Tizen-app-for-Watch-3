@@ -72,3 +72,11 @@ Recorded: `2026-09-13T12:18:09+05:30`. This is retrospective documentation, not 
 - Catalog reference: `BasicUIlatest/js/main.js` — [open the existing snapshot file](https://github.com/nuwaran/Tizen-app-for-Watch-3/blob/9cff807f448b955c7e6679139e49ad9b5394d55a/BasicUIlatest/js/main.js).
 - Git object: `88fb9e4eb81e4f4f063dbe60d8a7d39a38db8877`; mode `100644`; type `blob`.
 - Purpose: make the existing project evidence traceable to a specific, immutable snapshot. File contents, credentials, and private data are not copied into this journal.
+
+### J0008 — calendar label 2025-11-06
+
+Recorded: `2026-09-13T12:18:09+05:30`. This is retrospective documentation, not a claim of work on `2025-11-06`.
+
+- Catalog reference: `README.md` — [open the existing snapshot file](https://github.com/nuwaran/Tizen-app-for-Watch-3/blob/9cff807f448b955c7e6679139e49ad9b5394d55a/README.md).
+- Git object: `2621a548d4254d86d72621167ba6d07ad4e46faf`; mode `100644`; type `blob`.
+- Purpose: make the existing project evidence traceable to a specific, immutable snapshot. File contents, credentials, and private data are not copied into this journal.
